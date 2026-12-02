@@ -1,0 +1,16 @@
+---
+- name: "Add aliases to shell rc files"
+  blockinfile:
+    path: "{{ target_home }}/{{ item }}"
+    create: true
+    owner: "{{ target_user }}"
+    group: "{{ target_user }}"
+    mode: '0644'
+    marker: "# {mark} kali-init aliases"
+    block: |
+      alias ghidra_auto="python3 /opt/auto_ghidra/auto_ghidra.py"
+      alias lsa="ls -la"
+  loop:
+    - .zshrc
+    - .bash_aliases
+  become: true

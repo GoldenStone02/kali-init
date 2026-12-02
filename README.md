@@ -13,10 +13,14 @@ This takes reference from ippsec's parrot-build installation (https://github.com
 
 ## Installation
 ```bash
-git clone https://github.com/GoldenStone02/kali-init
+git clone https://github.com/GoldenStone02/kali-init && cd kali-init
 pipx install --include-deps ansible
-python3 install_tools.py
+ansible-galaxy collection install -r requirements.yml
+ansible-playbook main.yml -K
 ```
+
+> **Legacy:** `install_tools.py` is kept as an older, Python-only alternative
+> (`python3 install_tools.py`), but the Ansible playbook is the supported path.
 
 ## To Do
 - [ ] Add CTF relevent tools

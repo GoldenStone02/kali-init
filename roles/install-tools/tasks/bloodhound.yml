@@ -28,7 +28,7 @@
     state: present
   become: true
 
-  - name: "Wait for bloodhound to be up"
+- name: "Wait for bloodhound to be up"
   wait_for:
     host: "localhost"
     port: 7474

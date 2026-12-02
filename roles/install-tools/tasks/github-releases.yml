@@ -1,0 +1,55 @@
+---
+- name: "Install tools from GitHub releases"
+  become: true
+  block:
+    - name: "Create temporary build directory"
+      tempfile:
+        state: directory
+      register: build_dir
+
+    - name: "Install pwndbg"
+      apt:
+        deb: "https://github.com/pwndbg/pwndbg/releases/download/{{ pwndbg_version }}/pwndbg_{{ pwndbg_version }}_amd64.deb"
+
+    - name: "Gather installed packages"
+      package_facts:
+        manager: apt
+
+    - name: "Install rustscan"
+      when: "'rustscan' not in ansible_facts.packages"
+      block:
+        - name: "Download and extract rustscan"
+          unarchive:
+            src: "https://github.com/bee-san/RustScan/releases/download/{{ rustscan_version }}/rustscan.deb.zip"
+            dest: "{{ build_dir.path }}"
+            remote_src: true
+
+        - name: "Locate rustscan .deb"
+          find:
+            paths: "{{ build_dir.path }}"
+            patterns: "*.deb"
+            recurse: true
+          register: rustscan_deb
+
+        - name: "Install rustscan .deb"
+          apt:
+            deb: "{{ rustscan_deb.files[0].path }}"
+
+    - name: "Create auto_ghidra directory"
+      file:
+        path: /opt/auto_ghidra
+        state: directory
+        mode: '0755'
+
+    - name: "Download auto_ghidra.py"
+      get_url:
+        url: https://raw.githubusercontent.com/Crypto-Cat/CTF/main/auto_ghidra.py
+        dest: /opt/auto_ghidra/auto_ghidra.py
+        mode: '0755'
+
+  always:
+    - name: "Remove temporary build directory"
+      file:
+        path: "{{ build_dir.path }}"
+        state: absent
+      when: build_dir.path is defined

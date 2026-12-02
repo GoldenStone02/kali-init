@@ -5,6 +5,10 @@
   connection: local
   environment:
     NODE_NO_WARNINGS: "1"
+  vars:
+    # Non-root user that owns dotfiles/pipx tools (play runs as root via become)
+    target_user: "{{ lookup('env', 'SUDO_USER') | default(lookup('env', 'USER'), true) }}"
+    target_home: "/home/{{ target_user }}"
   roles:
     - role: "roles/install-tools"
     - role: "roles/configure-tmux"

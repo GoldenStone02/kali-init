@@ -44,6 +44,12 @@
       - ltrace
       - strace
       - rlwrap
+      - sqlmap
+      - gobuster
+      - seclists
+      - evil-winrm
+      - dirsearch
+      - unzip     # required by unarchive
     state: latest
   become: true
   become_method: sudo

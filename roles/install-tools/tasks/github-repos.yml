@@ -7,6 +7,7 @@
     - { repo: "https://github.com/Flangvik/SharpCollection", location: "/opt/SharpCollection" }
     # - { repo: "https://github.com/danielmiessler/SecLists", location: "/opt/seclists" }
     - { repo: "https://github.com/strikoder/CredSpray", location: "/opt/credspray" }
+    - { repo: "https://github.com/bitsadmin/wesng", location: "/opt/wesng" }
   become: true
   become_method: sudo
 
